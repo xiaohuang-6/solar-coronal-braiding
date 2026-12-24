@@ -46,14 +46,14 @@ $$\langle S_{\mathrm{in}} \rangle = \langle Q_\eta + Q_\nu \rangle + \frac{E(t_{
 
 ---
 
-## 2. Theorem 2: Exact Effective Diffusivity of the Integrating-Factor SSP-RK3 Scheme
+## 2. Theorem 2: Small-$x$ Effective Diffusivity Limit ($\frac{7}{6}$ as $x \to 0$) of the Archived IF-SSP-RK3 Code
 
 **Diagnostic observation.** Evaluating the raw energy-balance residual
 $$\mathrm{eb}_{\mathrm{raw}} = \frac{|\langle S_{\mathrm{in}}\rangle - \langle Q_{\mathrm{rep}}\rangle - \langle dE/dt\rangle|}{\langle Q_{\mathrm{rep}}\rangle}$$
 across all 8 archived runs yields $\mathrm{eb}_{\mathrm{raw}} \in [0.16664, 0.17296]$ — a systematic **~1/6 = 16.67%** deficit in reported dissipation relative to Poynting input even in the nearly linear $v_p = 0.005$ run.
 
-**Theorem 2 (Exact $\frac{7}{6}$ Effective-Diffusivity Multiplier).**  
-Consider the linear perpendicular diffusion problem $\partial_t u = -\lambda u$ ($\lambda = \nu k_\perp^2$ for $\Omega$ or $\lambda = \eta k_\perp^2$ for $A$), setting the explicit advective/Alfvénic operator $\mathcal{L} = 0$ and writing $e = e^{-\lambda \Delta t}$. The 3-stage integrating-factor SSP-RK3 update implemented in `solve.cpp.gz` applies:
+**Theorem 2 (Single-step amplification factor $G(x)$ and small-$x$ $\frac{7}{6}$ limit).**  
+Consider the linear perpendicular diffusion problem $\partial_t u = -\lambda u$ ($\lambda = \nu k_\perp^2$ for $\Omega$ or $\lambda = \eta k_\perp^2$ for $A$), setting the explicit advective/Alfvénic operator $\mathcal{L} = 0$ and writing $e = e^{-\lambda \Delta t}$. The 3-stage integrating-factor SSP-RK3 update **as implemented in this specific `solve.cpp.gz`** (which uses $e^{1/2}$ rather than $e^{-1/2}$ on the stage-2 term $u^{(1)} + \Delta t\,\mathcal{L}(u^{(1)})$) applies:
 1. Stage 1: $u^{(1)} = e\,u^{(0)}$.
 2. Stage 2: $u^{(2)} = e^{1/2}\!\left(\frac{3}{4}u^{(0)} + \frac{1}{4}u^{(1)}\right) = \left(\frac{3}{4}e^{1/2} + \frac{1}{4}e^{3/2}\right)u^{(0)}$.
 3. Stage 3: $u^{(3)} = \frac{1}{3}e\,u^{(0)} + \frac{2}{3}e^{1/2}u^{(2)} = \left(\frac{5}{6}e + \frac{1}{6}e^2\right)u^{(0)}$.
@@ -70,11 +70,13 @@ where:
 
 By contrast, for the pure explicit operator ($\lambda = 0$, $e = 1$) with constant $\mathcal{L}$, $u^{(1)} = u^{(0)} + \Delta t\,\mathcal{L}$, $u^{(2)} = u^{(0)} + \frac{1}{2}\Delta t\,\mathcal{L}$, and $u^{(3)} = u^{(0)} + \Delta t\,\mathcal{L}$, giving an exact unit multiplier $1$.
 
-*Consequence:* The modified PDE evolved by `solve.cpp.gz` has effective diffusivities
-$$\nu_{\mathrm{eff}} = \frac{7}{6}\nu = \frac{7}{6000} \approx 1.1667 \times 10^{-3}, \qquad \eta_{\mathrm{eff}} = \frac{7}{6}\eta = \frac{7}{6000} \approx 1.1667 \times 10^{-3},$$
-with unchanged effective magnetic Prandtl number $\mathrm{Pm}_{\mathrm{eff}} = \nu_{\mathrm{eff}}/\eta_{\mathrm{eff}} = 1$, effective axial magnetic Reynolds number
-$$R_{m,\mathrm{eff}} = \frac{L B_0}{\eta_{\mathrm{eff}}} = \frac{30000}{7} \approx 4285.71,$$
-and effective perpendicular Lundquist number $S_{\perp,\mathrm{eff}} = \frac{6000}{7} \approx 857.14$. The true numerical dissipation over the stationary window is therefore $Q_{\mathrm{eff}} = \frac{7}{6} Q_{\mathrm{rep}}$, while the Ohmic fraction $f_{\mathrm{ohm}} = Q_\eta / (Q_\eta + Q_\nu)$ is invariant under the common $\frac{7}{6}$ factor.
+*Important correction & scope note:* The effective diffusivity multiplier is **not** identically $\frac{7}{6}$ at all wavenumbers. Rather, $-\ln G(x)/x \to \frac{7}{6}$ **only in the small-$x$ limit** $x = k_\perp^2 \nu \Delta t \to 0$ (e.g., $1.1660$ at $x = 0.01$, $1.1599$ at $x = 0.1$, $1.1357$ at $x = 0.5$, $1.1113$ at $x = 1.0$, and $1.0751$ at $x = 2.11$). Across the 8 archived runs (using step-averaged $\overline{\Delta t} = t_{\mathrm{end}}/\mathrm{steps} \in [0.01350, 0.02777]$, $L_\perp = 1$, $\eta = \nu = 10^{-3}$, and dealiased $|m_x|, |m_y| \le 31$), $x$ spans approximately $[5.3 \times 10^{-4},\; 2.11]$, so $-\ln G(x)/x \in [1.075,\; 1.167]$ (dominated near $7/6$ for the energy-containing low-$k_\perp$ modes, explaining the empirical $\sim 1/6$ global energy-budget residual). Furthermore, a **consistent** IF-SSP-RK3 scheme applies $E(-\Delta t/2)$ in stage 2 and yields exact $G(x) = e^{-x}$; thus the factor $\frac{7}{6}$ (at $x\to 0$) characterizes this specific archived code rather than IF-SSP-RK3 in general.
+
+*Small-$x$ consequence (low-$k_\perp$ leading approximation):* For energy-containing modes with $x \ll 1$, the modified PDE evolved by `solve.cpp.gz` has leading-order effective diffusivities
+$$\nu_{\mathrm{eff}} \approx \frac{7}{6}\nu = \frac{7}{6000} \approx 1.1667 \times 10^{-3}, \qquad \eta_{\mathrm{eff}} \approx \frac{7}{6}\eta = \frac{7}{6000} \approx 1.1667 \times 10^{-3},$$
+with effective magnetic Prandtl number $\mathrm{Pm}_{\mathrm{eff}} = 1$, effective axial magnetic Reynolds number $R_{m,\mathrm{eff}} \approx \frac{30000}{7} \approx 4285.71$, and effective perpendicular Lundquist number $S_{\perp,\mathrm{eff}} \approx \frac{6000}{7} \approx 857.14$ (all subject to the scale-dependent correction $-\ln G(x)/x \in [1.075, 1.167]$ at high $k_\perp$). The true numerical dissipation is close to $Q_{\mathrm{eff}} \approx \frac{7}{6} Q_{\mathrm{rep}}$, while the Ohmic fraction $f_{\mathrm{ohm}} = Q_\eta / (Q_\eta + Q_\nu)$ is insensitive to a common low-$k_\perp$ multiplier.
+
+*Provenance note:* All 8 RMHD runs were produced by our own OpenMP/FFTW solver `data/solve.cpp.gz` (compiled locally on CPU with 128 threads, seed `155315`, $96^2 \times 64$, $L = 5.0$, $L_\perp = 1.0$, $B_0 = 1.0$, $\eta = \nu = 10^{-3}$, $v_p \in \{0.005, 0.015, 0.030, 0.050\}$, $\tau_c \in \{20, 60\}$, $t_{\mathrm{end}} = 160$, wall time $39.4\text{--}82.2\,\mathrm{s}$ per run). As explicitly noted in Section 4, these nondimensional runs at $R_{m,\mathrm{eff}} \approx 4.3\times 10^3$ do **not** yet determine the physical solar braiding fraction $f_{\mathrm{braid}} = P_{\mathrm{braid}}/P_{\mathrm{loss}}$ (which requires $R_m \sim 10^{12}\text{--}10^{14}$, observed EUV/X-ray loss budgets, and realistic photospheric driving).
 
 ---
 
