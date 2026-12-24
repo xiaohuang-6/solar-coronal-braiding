@@ -1,0 +1,67 @@
+{
+  "schema": "pc-candidate-v1",
+  "problem_id": "PC-015532",
+  "title": "Exact effective-diffusivity audit, energy-budget closure, and weak-to-strong braiding scaling in line-tied 3D reduced MHD",
+  "status": "partially_resolved",
+  "contribution_type": "energy_budget_derivation_if_ssprk3_effective_diffusivity_theorem_and_8run_rmhd_audit",
+  "arithmetic": "exact_python_fractions_and_stdlib_statistics_zero_external_dependencies",
+  "if_ssprk3_theorem": {
+    "amplification_factor": "G(x) = (5/6)*exp(-x) + (1/6)*exp(-2*x)",
+    "taylor_c1": "-7/6",
+    "taylor_c2": "3/4",
+    "taylor_c3": "-13/36",
+    "effective_diffusivity_multiplier": "7/6",
+    "advective_multiplier": "1",
+    "eta_eff": "7/6000",
+    "nu_eff": "7/6000",
+    "Rm_axial_eff": "30000/7",
+    "S_perp_eff": "6000/7",
+    "Pm_eff": "1"
+  },
+  "results_audit": {
+    "files": [
+      "results_0.json.gz",
+      "results_1.json.gz",
+      "results_2.json.gz",
+      "results_3.json.gz",
+      "results_4.json.gz",
+      "results_5.json.gz",
+      "results_6.json.gz",
+      "results_7.json.gz"
+    ],
+    "total_time_series_rows": 2568,
+    "stationary_window_rows": 2008,
+    "t_end_all_runs": 160.0,
+    "eb_raw_range": [0.16664, 0.17296],
+    "eb_7_over_6_range": [0.00002, 0.00540],
+    "eb_reduction_factor_range": [32.1, 7321.6],
+    "max_spectral_tail_em_k_ge_20": 1.27e-09,
+    "scaling_tau_c_20": {
+      "alpha_Q_eff": 2.0061,
+      "alpha_S_in": 1.9820,
+      "S_in_over_vp2_change_pct": -6.5,
+      "Q_eff_over_vp2_change_pct": -2.0
+    },
+    "scaling_tau_c_60": {
+      "alpha_Q_eff": 1.8865,
+      "alpha_S_in": 1.8713,
+      "S_in_over_vp2_change_pct": -30.1,
+      "Q_eff_over_vp2_change_pct": -26.9
+    },
+    "global_solar_braiding_fraction_claimed": false,
+    "scope_note": "No observational P_loss census is included; Rm_eff ~ 4.29e3 << 1e12-1e14, Pm = 1 fixed, single seed per (v_p, tau_c) point."
+  },
+  "verification": {
+    "command": "PYTHONDONTWRITEBYTECODE=1 bash verify.sh",
+    "check_output_sha256": "0a468295427284fcb60ea6478ebd946eafc16f9045da94fd2e42be97ce128dc6",
+    "byte_identical_two_runs": true,
+    "tamper_tests_rejected": 12,
+    "tamper_tests_total": 12
+  },
+  "literature_references": [
+    "https://doi.org/10.1007/s41116-020-00026-5",
+    "https://arxiv.org/abs/2209.12203",
+    "https://arxiv.org/abs/2508.12952",
+    "https://arxiv.org/abs/2509.23636"
+  ]
+}
