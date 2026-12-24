@@ -124,8 +124,15 @@ Additional internal consistency checks verified across all 8 runs:
 ## 4. What Remains Open for PC-015532
 
 To convert dimensionless RMHD braiding fluxes into physical heating power per unit area,
-$$S_{\mathrm{braid}}^{\mathrm{phys}} = \frac{B_0^2 v_A}{\mu_0}\left(\frac{L_\perp}{L}\right)\hat{S}_{\mathrm{in}} = \frac{B_0^2 v_p^2 \tau_A}{\mu_0 L}\left(\frac{\hat{S}_{\mathrm{in}}}{\hat{v}_p^2}\right),$$
-and evaluate the target fraction $f_{\mathrm{braid}} = S_{\mathrm{braid}}^{\mathrm{phys}} / P_{\mathrm{loss}}$ separately for active-region loops and the diffuse closed corona, the following remain open:
+$$S_{\mathrm{braid}}^{\mathrm{phys}} = \frac{B_0^2 v_A}{\mu_0}\left(\frac{L_\perp}{L}\right)\hat{S}_{\mathrm{in}} = \frac{B_0^2 v_p^2 \tau_A}{\mu_0 L}\left(\frac{\hat{S}_{\mathrm{in}}}{\hat{v}_p^2}\right) = B_0 v_p^2 \sqrt{\frac{n m_p}{\mu_0}}\left(\frac{\hat{S}_{\mathrm{in}}}{\hat{v}_p^2}\right),$$
+and evaluate the target fraction $f_{\mathrm{braid}} = S_{\mathrm{braid}}^{\mathrm{phys}} / P_{\mathrm{loss}}$ separately for active-region loops and the diffuse closed corona, we plug the archived dimensionless range $\hat{S}_{\mathrm{in}} / \hat{v}_p^2 \in [2.4829, 3.5498]$ (Table 2, $\mu_0 = 4\pi \times 10^{-7}\,\mathrm{H\,m^{-1}}$, $m_p = 1.67262 \times 10^{-27}\,\mathrm{kg}$) into representative coronal parameters **purely as an illustrative order-of-magnitude scaling** (not a validated solar prediction):
+
+| Coronal regime (illustrative) | $B_0$ | $L$ | $v_p$ | $n$ | $v_A$ (km/s) | $P_{\mathrm{loss}}$ ($\mathrm{W\,m^{-2}}$) | $S_{\mathrm{braid}}^{\mathrm{phys}}$ ($\mathrm{W\,m^{-2}}$) | $f_{\mathrm{braid}} = S_{\mathrm{braid}}^{\mathrm{phys}} / P_{\mathrm{loss}}$ |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| Active-region loop | $100\,\mathrm{G}$ | $50\,\mathrm{Mm}$ | $1.0\,\mathrm{km\,s^{-1}}$ | $1.5\times 10^{15}\,\mathrm{m^{-3}}$ | $5632$ | $10000$ | $35.1\text{--}50.2$ | $0.0035\text{--}0.0050$ |
+| Diffuse closed corona | $10\,\mathrm{G}$ | $100\,\mathrm{Mm}$ | $0.5\,\mathrm{km\,s^{-1}}$ | $2.0\times 10^{14}\,\mathrm{m^{-3}}$ | $1542$ | $300$ | $0.32\text{--}0.46$ | $0.0011\text{--}0.0015$ |
+
+These illustrative figures (well below unity, $\sim 0.1\text{--}0.5\%$) reflect the severe limitations of the archived unstratified, single-driver, single-seed model at low effective magnetic Reynolds number ($R_{m,\mathrm{eff}} \approx 4.3\times 10^3$ at small $x$), fixed $\mathrm{Pm} = 1$, and Gaussian driving with $L_\perp/L = 0.2$ rather than realistic granulation driving, loop expansion, or multi-strand geometry. What remains open for PC-015532 is therefore:
 1. High-$R_m$ asymptotic scaling of $\hat{S}_{\mathrm{in}} / \hat{v}_p^2$ (and $f_{\mathrm{ohm}}$) for $R_m \gg 10^4$ up to solar values $10^{12}$–$10^{14}$, including $\mathrm{Pm} \neq 1$ sensitivity and multi-seed uncertainty bars.
 2. Coupling to stratified solar thermodynamics, loop expansion/geometry, and observed EUV/X-ray radiative-plus-conductive loss budgets $P_{\mathrm{loss}}$ (e.g., Solar Orbiter/EUI braiding constraints in Chitta et al. 2022 and stratified 3D MHD signatures in Johnston et al. 2025).
 3. Clean separation of slow DC braiding from AC Alfvénic wave heating and flux emergence/cancellation.
